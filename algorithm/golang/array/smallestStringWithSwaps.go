@@ -55,6 +55,7 @@ func smallestStringWithSwaps(s string, pairs [][]int) string {
 		if visit[node] {
 			return nil
 		}
+		visit[node] = true
 		c := []int{node}
 		var queue []int
 		queue = append(queue, node)
