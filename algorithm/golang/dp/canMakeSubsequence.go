@@ -38,8 +38,8 @@ package dp
 //s 和 t 仅由小写英文字母组成。
 
 func canMakeSubsequence(s string, t string) bool {
-	var dfs func(i, j int) bool
-	dfs = func(i, j int) bool {
+	var dfs func(i, j int, change bool) bool
+	dfs = func(i, j int, change bool) bool {
 		if i < 0 {
 			return true
 		}
@@ -51,10 +51,14 @@ func canMakeSubsequence(s string, t string) bool {
 			return false
 		}
 		if s[i] == t[j] {
-			return dfs(i-1, j-1)
+			return dfs(i-1, j-1, change)
 		} else {
-			return dfs(i, j-1)
+			if !change {
+				return dfs(i-1, j-1, true) || dfs(i, j-1, change)
+			} else {
+				return dfs(i, j-1, change)
+			}
 		}
 	}
-	return dfs(len(s)-1, len(t)-1)
+	return dfs(len(s)-1, len(t)-1, false)
 }
